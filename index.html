@@ -3,201 +3,222 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Oussama Portfolio & Brother Art</title>
+    <title>G-ELITE ULTIMATE | النظام الأسطوري</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;500;900&display=swap" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Poppins:wght@700&display=swap');
-
-        /* إعدادات عامة */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Cairo', 'Poppins', sans-serif;
-            scroll-behavior: smooth;
+        /* =========================================
+           [1] المتغيرات والأساسيات (The Core)
+           ========================================= */
+        :root {
+            --accent: #007aff;
+            --danger: #ff3b30;
+            --success: #34c759;
+            --bg: #050505;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+            --radius: 24px;
         }
 
-        body {
-            background-color: #05070a;
-            color: white;
-            overflow-x: hidden;
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background: var(--bg); color: white; height: 100vh; overflow: hidden; }
+
+        /* تأثيرات الخلفية */
+        .orb {
+            position: fixed; width: 500px; height: 500px; background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+            filter: blur(80px); opacity: 0.15; z-index: -1; animation: move 20s infinite alternate;
+        }
+        @keyframes move { from { transform: translate(-20%, -20%); } to { transform: translate(50%, 50%); } }
+
+        /* =========================================
+           [2] بوابة العبور (The Gate)
+           ========================================= */
+        #gate {
+            position: fixed; inset: 0; background: #000; z-index: 10000;
+            display: flex; justify-content: center; align-items: center; transition: 1s ease-in-out;
+        }
+        .gate-card {
+            background: var(--glass); backdrop-filter: blur(30px); padding: 60px;
+            border-radius: 40px; border: 1px solid var(--border); width: 450px; text-align: center;
+        }
+        input, select {
+            width: 100%; padding: 18px; margin: 15px 0; border-radius: 18px;
+            background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: white;
+            font-size: 16px; outline: none; transition: 0.3s;
+        }
+        input:focus { border-color: var(--accent); background: rgba(255,255,255,0.1); }
+        .btn-prime {
+            width: 100%; padding: 20px; border-radius: 18px; border: none;
+            background: var(--accent); color: white; font-weight: 900; cursor: pointer;
+            box-shadow: 0 10px 40px rgba(0,122,255,0.4);
         }
 
-        /* الهيدر */
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1.5rem 10%;
-            background: #0a0e14;
-            border-bottom: 2px solid #ff1909;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
+        /* =========================================
+           [3] الهيكل الأسطوري (The System)
+           ========================================= */
+        #app { display: none; height: 100vh; grid-template-columns: 320px 1fr; }
+
+        aside {
+            background: rgba(255,255,255,0.01); border-left: 1px solid var(--border);
+            padding: 40px 20px; display: flex; flex-direction: column;
         }
-
-        .logo { font-size: 1.5rem; font-weight: bold; color: #ff1909; }
-        
-        nav ul { display: flex; list-style: none; gap: 2rem; }
-        nav a { text-decoration: none; color: white; transition: 0.3s; }
-        nav a:hover { color: #ff1909; }
-
-        /* قسم أسامة (القديم المطوّر) */
-        .hero {
-            height: 80vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            background: radial-gradient(circle, #1a1f2b 0%, #05070a 100%);
+        .nav-link {
+            padding: 18px 25px; border-radius: 20px; cursor: pointer; margin-bottom: 10px;
+            display: flex; align-items: center; gap: 15px; font-weight: 600; color: #666; transition: 0.4s;
         }
+        .nav-link.active { background: var(--accent); color: white; box-shadow: 0 10px 20px rgba(0,122,255,0.2); }
 
-        .hero h1 { font-size: 4rem; margin-bottom: 10px; }
-        .hero h1 span { color: #ff1909; font-family: 'Poppins'; }
-        .hero p { color: #94a3b8; font-size: 1.2rem; }
+        main { padding: 50px; overflow-y: auto; position: relative; }
+        .view { display: none; animation: slideIn 0.8s forwards; }
+        .view.active { display: block; }
+        @keyframes slideIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
 
-        /* قسم معرض رسومات الأخ */
-        .gallery-section {
-            padding: 100px 10%;
-            background-color: #05070a;
+        /* المكونات الذكية */
+        .glass-panel {
+            background: var(--glass); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 35px; margin-bottom: 30px;
+            backdrop-filter: blur(10px);
         }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .stat-card h2 { font-size: 50px; font-weight: 900; color: var(--accent); }
 
-        .section-title {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 50px;
-            color: #3b82f6;
+        /* إشعارات */
+        #toasts { position: fixed; top: 30px; left: 30px; z-index: 99999; }
+        .toast {
+            background: #111; color: white; padding: 20px 35px; border-radius: 15px;
+            border-right: 5px solid var(--accent); margin-bottom: 15px; animation: pop 0.4s cubic-bezier(0.17, 0.67, 0.83, 0.67);
         }
+        @keyframes pop { from { transform: translateX(-100%); } to { transform: translateX(0); } }
 
-        .section-title span { color: #ff1909; }
-
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .art-card {
-            background-color: #121821;
-            border-radius: 20px;
-            overflow: hidden;
-            border: 2px solid #1e293b;
-            transition: 0.4s;
-            text-align: center;
-        }
-
-        .art-card:hover {
-            transform: translateY(-10px);
-            border-color: #ff1909;
-            box-shadow: 0 10px 30px rgba(255, 25, 9, 0.3);
-        }
-
-        .art-card img {
-            width: 100%;
-            height: 350px;
-            object-fit: cover;
-        }
-
-        .art-card h3 { padding: 15px; font-size: 1.4rem; }
-
-        /* زر اللايك */
-        .like-btn {
-            background: #1e293b;
-            border: 2px solid #3b82f6;
-            color: white;
-            padding: 10px 20px;
-            border-radius: 30px;
-            cursor: pointer;
-            margin-bottom: 20px;
-            transition: 0.3s;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .like-btn.active {
-            background: #ff1909;
-            border-color: #ff1909;
-        }
-
-        footer {
-            text-align: center;
-            padding: 50px;
-            background: #0a0e14;
-            color: #475569;
-        }
+        .hidden { display: none !important; }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="logo">OUSSAMA<span>.DEV</span></div>
-        <nav>
-            <ul>
-                <li><a href="#home">أنا</a></li>
-                <li><a href="#gallery">رسومات أخي</a></li>
-                <li><a href="mailto:navomoussamaa@gmail.com">تواصل معي</a></li>
-            </ul>
-        </nav>
-    </header>
+    <div class="orb"></div>
+    <div id="toasts"></div>
 
-    <section class="hero" id="home">
-        <h1>I AM <span>OUSSAMA</span></h1>
-        <p>مرحباً بكم في موقعي الخاص ومعرض إبداعات أخي</p>
-    </section>
-
-    <section class="gallery-section" id="gallery">
-        <h2 class="section-title">معرض رسومات <span>Poppy Playtime</span></h2>
-        
-        <div class="gallery">
-            <div class="art-card">
-                <img src="https://static.wikia.nocookie.net/poppy-playtime/images/0/03/Huggy_Wuggy_Render.png" alt="Huggy Wuggy">
-                <h3>هاجي واجي</h3>
-                <div class="like-section">
-                    <button class="like-btn" onclick="toggleLike(this)">
-                        <span>❤</span> <span class="count">0</span>
-                    </button>
-                </div>
-            </div>
-
-            <div class="art-card">
-                <img src="https://static.wikia.nocookie.net/poppy-playtime/images/b/ba/Mommy_Long_Legs_Render.png" alt="Mommy Long Legs">
-                <h3>مامي لونج ليجز</h3>
-                <div class="like-section">
-                    <button class="like-btn" onclick="toggleLike(this)">
-                        <span>❤</span> <span class="count">0</span>
-                    </button>
-                </div>
-            </div>
-
-            <div class="art-card">
-                <img src="https://static.wikia.nocookie.net/poppy-playtime/images/0/06/Boxy_Boo_Render.png" alt="Boxy Boo">
-                <h3>بوكسي بو</h3>
-                <div class="like-section">
-                    <button class="like-btn" onclick="toggleLike(this)">
-                        <span>❤</span> <span class="count">0</span>
-                    </button>
-                </div>
-            </div>
+    <div id="gate">
+        <div class="gate-card">
+            <div style="font-size: 12px; color: var(--accent); font-weight: 900; letter-spacing: 5px; margin-bottom: 10px;">PROXIMA SYSTEM</div>
+            <h1 style="font-size: 45px; font-weight: 900; margin-bottom: 30px;">G-ELITE</h1>
+            
+            <input type="text" id="u-name" placeholder="الاسم الكامل">
+            <select id="u-role" onchange="checkRole()">
+                <option value="student">🎓 تلميذ بالقسم</option>
+                <option value="teacher">👨‍🏫 أستاذ المادة</option>
+            </select>
+            <input type="password" id="u-pass" class="hidden" placeholder="مفتاح الدخول">
+            
+            <button class="btn-prime" onclick="bootSystem()">تحميل النظام ⚡</button>
         </div>
-    </section>
+    </div>
 
-    <footer>
-        تصميم المبرمج أسامة 🚀 | 2026
-    </footer>
+    <div id="app">
+        <aside>
+            <div style="font-size: 24px; font-weight: 900; margin-bottom: 50px; color: var(--accent);">G-ELITE OS</div>
+            <nav>
+                <div class="nav-link active" onclick="showView('dash', this)">📊 لوحة البيانات</div>
+                <div class="nav-link" onclick="showView('academy', this)">📚 الأكاديمية</div>
+                <div class="nav-link" onclick="showView('tasks', this)">📝 مفكرة الواجبات</div>
+                <div id="admin-link" class="nav-link hidden" style="color: var(--danger);" onclick="showView('admin', this)">⚙️ مركز القيادة</div>
+            </nav>
+            <button onclick="location.reload()" style="margin-top: auto; padding: 15px; border-radius: 15px; background: rgba(255,59,48,0.1); color: var(--danger); border: none; cursor: pointer;">إغلاق النظام</button>
+        </aside>
+
+        <main>
+            <section id="view-dash" class="view active">
+                <h1 id="greet" style="font-size: 55px; margin-bottom: 10px;">أهلاً</h1>
+                <p style="color: #666; margin-bottom: 40px;">نظام المتابعة الأسطوري | حالة الاتصال: مستقر ✅</p>
+                
+                <div class="grid">
+                    <div class="glass-panel stat-card">
+                        <p>المعدل الفصلي</p>
+                        <h2>17.25</h2>
+                        <span style="color: var(--success);">+2.4 عن الشهر الماضي</span>
+                    </div>
+                    <div class="glass-panel stat-card">
+                        <p>الدروس المكتملة</p>
+                        <h2>85%</h2>
+                        <div style="width: 100%; height: 5px; background: #222; margin-top: 10px; border-radius: 5px;">
+                            <div style="width: 85%; height: 100%; background: var(--accent); border-radius: 5px;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-panel">
+                    <h3>أخبار عاجلة 📢</h3>
+                    <div id="news-box" style="margin-top: 20px;">
+                        <p>• لا توجد إعلانات جديدة حالياً.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-academy" class="view">
+                <h1>المكتبة المركزية 📚</h1>
+                <div class="grid" style="margin-top: 30px;">
+                    <div class="glass-panel"><h3>الفيزياء</h3><button class="btn-prime" style="margin-top:10px; padding:10px;">فتح</button></div>
+                    <div class="glass-panel"><h3>الرياضيات</h3><button class="btn-prime" style="margin-top:10px; padding:10px;">فتح</button></div>
+                </div>
+            </section>
+
+            <section id="view-admin" class="view">
+                <h1 style="color: var(--danger);">COMMAND CENTER ⚙️</h1>
+                <div class="glass-panel" style="margin-top: 30px;">
+                    <h3>تحديث أخبار القسم</h3>
+                    <input type="text" id="admin-news" placeholder="اكتب الخبر الجديد هنا...">
+                    <button class="btn-prime" style="background: var(--danger);" onclick="postNews()">نشر الخبر فوراً</button>
+                </div>
+            </section>
+        </main>
+    </div>
 
     <script>
-        function toggleLike(btn) {
-            const countSpan = btn.querySelector('.count');
-            let currentCount = parseInt(countSpan.innerText);
-            btn.classList.toggle('active');
-            if (btn.classList.contains('active')) {
-                countSpan.innerText = currentCount + 1;
-            } else {
-                countSpan.innerText = currentCount - 1;
-            }
+        function checkRole() {
+            const role = document.getElementById('u-role').value;
+            document.getElementById('u-pass').className = (role === 'teacher') ? "" : "hidden";
+        }
+
+        function bootSystem() {
+            const name = document.getElementById('u-name').value;
+            const role = document.getElementById('u-role').value;
+            const pass = document.getElementById('u-pass').value;
+
+            if(!name) return pushToast("يرجى إدخال الهوية!", "danger");
+            if(role === 'teacher' && pass !== '2026') return pushToast("مفتاح الدخول خاطئ!", "danger");
+
+            document.getElementById('gate').style.opacity = "0";
+            setTimeout(() => {
+                document.getElementById('gate').style.display = "none";
+                document.getElementById('app').style.display = "grid";
+                document.getElementById('greet').innerText = "أهلاً، " + name + " ✨";
+                if(role === 'teacher') document.getElementById('admin-link').classList.remove('hidden');
+                pushToast("تم تفعيل البروتوكول الأمني بنجاح", "success");
+            }, 1000);
+        }
+
+        function showView(id, el) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById('view-' + id).classList.add('active');
+            document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        function postNews() {
+            const txt = document.getElementById('admin-news').value;
+            if(!txt) return;
+            document.getElementById('news-box').innerHTML = `<p style="color:var(--accent); font-weight:900;">• ${txt}</p>` + document.getElementById('news-box').innerHTML;
+            pushToast("تم تحديث النظام العالمي", "success");
+        }
+
+        function pushToast(msg, type) {
+            const container = document.getElementById('toasts');
+            const t = document.createElement('div');
+            t.className = 'toast';
+            t.style.borderColor = `var(--${type})`;
+            t.innerText = msg;
+            container.appendChild(t);
+            setTimeout(() => t.remove(), 4000);
         }
     </script>
-
 </body>
 </html>
